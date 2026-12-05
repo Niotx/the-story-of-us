@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111326">
+  <title>The Story of Us — Matin × Nikta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <div class="topbar"><span class="pixel-heart">♥</span><span>THE STORY OF US</span><span class="pixel-heart">♥</span></div>
+
+    <!-- SCENE 1: MATCH -->
+    <section class="scene active" id="match-scene" aria-label="Matin's dating profile">
+      <div class="phone-frame">
+        <div class="phone-top"><span class="brand">bumble-ish</span><span class="signal">▮▮▮ ▰</span></div>
+        <div class="profile-card" id="profile-card">
+          <div class="profile-sky"><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
+          <div class="profile-art matin-profile" aria-label="Pixel-art Matin">
+            <img class="character-sprite profile-sprite" src="assets/matin-idle.png" alt="Matin, a curly-haired pixel-art programmer wearing glasses and a red-and-black flannel shirt">
+          </div>
+          <div class="profile-info">
+            <h1>Matin <span class="verified">✓</span></h1>
+            <p>Programmer</p>
+            <div class="tags"><span>⌘ Code</span><span>☕ Coffee</span><span>🎮 Games</span></div>
+          </div>
+        </div>
+        <p class="swipe-hint">A tiny swipe. A whole story.</p>
+        <div class="swipe-actions">
+          <button class="round-action nope" id="nope-btn" aria-label="Nope">×</button>
+          <button class="round-action like" id="like-btn" aria-label="Like">✓</button>
+        </div>
+        <div class="action-labels"><span>NOPE</span><span>LIKE</span></div>
+      </div>
+      <p class="scene-footnote">P.S. There is only one correct answer.</p>
+    </section>
+
+    <!-- SCENE 2: CHAT -->
+    <section class="scene" id="chat-scene" aria-label="The first conversation">
+      <div class="chat-window">
+        <header class="chat-header"><span>‹</span><div><b>Matin × Nikta</b><small>4 Sep 2026</small></div><span>•••</span></header>
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-placeholder"><span class="tiny-heart">♥</span><p>One little conversation changed the plot...</p><button class="primary-btn" id="start-chat">Open the chat <span>→</span></button></div>
+        </div>
+        <div class="chat-footer"><span>☺</span><span>Tap to reveal the next message...</span><span>♥</span></div>
+      </div>
+      <button class="primary-btn continue-btn hidden" id="to-cafe">Continue <span>→</span></button>
+    </section>
+
+    <!-- SCENE 3: CAFE -->
+    <section class="scene" id="cafe-scene" aria-label="NAVY Cafe anniversary scene">
+      <div class="date-stamp">5 DECEMBER 2026 <span>♥</span> KERMANSHAH</div>
+      <div class="cafe-window cafe-image-window">
+        <img class="cafe-scene-image" src="assets/navy-cafe-scene.jpg" alt="Pixel-art scene of Matin and Nikta sharing coffee and a blue rose at NAVY Cafe in Kermanshah">
+        <div class="cafe-image-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>✦</span></div>
+      </div>
+      <div class="cafe-dialogue" id="cafe-dialogue">
+        <p class="dialogue-line">Somewhere between the coffee, the laughter, and all the little things...</p>
+        <button class="primary-btn" id="cafe-next">Next moment <span>→</span></button>
+      </div>
+      <button class="primary-btn hidden" id="to-letter">Read your letter <span>→</span></button>
+    </section>
+
+    <!-- SCENE 4: LETTER -->
+    <section class="scene" id="letter-scene" aria-label="Anniversary letter">
+      <div class="letter-stars">✦　·　✧　♥　✧　·　✦</div>
+      <article class="letter">
+        <div class="blue-rose-letter">✿</div>
+        <p class="letter-kicker">A LITTLE NOTE FOR YOU</p>
+        <h2>Happy Anniversary, Nikta <span>♥</span></h2>
+        <div class="letter-copy" id="letter-copy">
+          <p>I don't think I could ever put into words how much you mean to me.</p>
+          <p>It's funny how one person can become such an important part of your life without you even realizing when it happened.</p>
+          <p>From our first conversations to all the little moments we've shared, you've given me so many reasons to smile.</p>
+          <p>I'm grateful for every laugh, every conversation, every silly moment, and even the little things that might seem ordinary but mean so much to me.</p>
+          <p>I don't know exactly what the future has planned for us, but I know there's no one else I'd rather make memories with.</p>
+          <p>Thank you for being you, Niki.</p>
+          <p>Here's to our story, and all the chapters we haven't written yet.</p>
+          <p class="signature">With love,<br><b>Matin ♥</b></p>
+        </div>
+      </article>
+      <div class="rooftop-ending">
+        <img src="assets/final-rooftop.png" alt="Matin and Nikta sitting together under the night sky, with Nikta resting her head on Matin's shoulder">
+      </div>
+      <p class="final-line" id="final-line">Our story is still being written.</p>
+      <button class="primary-btn restart-btn" id="restart">↻ &nbsp; Play Again</button>
+    </section>
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html>

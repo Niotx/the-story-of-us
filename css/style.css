@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root{--bg:#101326;--panel:#1a1d38;--line:#76549a;--pink:#ed6b9b;--purple:#a36bd0;--mint:#68d6a0;--cream:#f6dfb8;--ink:#252039}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#282044 0%,#111326 60%);color:#f7efff}
+body{font-family:'VT323',monospace;font-size:22px;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.app-shell{width:min(100%,1000px);min-height:100vh;margin:auto;padding:20px 18px 34px;display:flex;flex-direction:column;align-items:center}
+.topbar{font-family:'Press Start 2P',monospace;font-size:clamp(10px,2vw,17px);letter-spacing:1px;color:#e5b7f4;display:flex;align-items:center;gap:18px;margin:12px 0 26px;text-align:center}
+.pixel-heart{color:var(--pink);font-size:25px;text-shadow:2px 2px #70345f}
+.scene{display:none;width:100%;min-height:calc(100vh - 100px);flex-direction:column;align-items:center;justify-content:center;gap:20px;animation:sceneIn .65s ease both}
+.scene.active{display:flex}
+@keyframes sceneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.phone-frame,.chat-window{width:min(100%,440px);background:#171a30;border:3px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 0 0 5px #34234b,0 18px 60px #080914}
+.phone-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#aeb3d6}
+.brand{font-family:'Press Start 2P';font-size:10px;color:#ffca5c}
+.profile-card{height:470px;max-height:58vh;min-height:390px;border:2px solid #9874bd;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(180deg,#40325e,#22213d 65%,#161a30)}
+.profile-sky{position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#f3c7f7 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,#f8d57b 0 2px,transparent 3px),linear-gradient(145deg,#665080,#25294b 65%,#15182b)}
+.spark{position:absolute;color:#ffdc91}.s1{top:18%;left:13%;font-size:30px}.s2{top:28%;right:15%;font-size:24px}
+.profile-art{position:absolute;inset:20px 0 90px;display:grid;place-items:center}
+.profile-info{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(transparent,#16182b 20%)}
+.profile-info h1{font-size:42px;margin:0 0 0}.verified{font-size:17px;background:#55a9e9;border-radius:50%;padding:2px 6px;vertical-align:middle}.profile-info p{margin:0 0 12px;color:#c5c6e0}
+.tags{display:flex;gap:7px;flex-wrap:wrap}.tags span{background:#393652;border:1px solid #615477;border-radius:20px;padding:4px 11px;font-size:18px}
+.swipe-hint,.scene-footnote{color:#aaa6c6;margin:0;text-align:center}.swipe-actions{display:flex;justify-content:center;gap:75px;margin:18px 0 2px}
+.round-action{width:66px;height:66px;border-radius:50%;border:0;color:white;font-size:42px;box-shadow:0 5px 0 #090b18;transition:transform .15s,filter .15s}
+.round-action:hover{transform:translateY(-4px) scale(1.06);filter:brightness(1.15)}
+.nope{background:#e95d7e}.like{background:#55c98d}
+.action-labels{display:flex;justify-content:center;gap:110px;font-size:17px;letter-spacing:2px}
+.pixel-person{position:relative;width:170px;height:245px;image-rendering:pixelated;filter:drop-shadow(5px 7px 0 #171326);animation:bob 2.4s ease-in-out infinite}
+.pixel-person .face{position:absolute;top:48px;left:39px;width:92px;height:93px;background:#e8ad86;border:6px solid #3b2630;z-index:2;box-shadow:inset -8px -5px #ca896d}
+.pixel-person .hair{position:absolute;top:13px;left:25px;width:122px;height:76px;background:#241b28;z-index:3;border:7px solid #130f1d;border-radius:42% 48% 28% 30%;box-shadow:0 12px 0 -3px #241b28,15px 8px #241b28,-10px 12px #241b28}
+.pixel-person.matin .hair{border-radius:48% 50% 35% 35%;background:repeating-linear-gradient(90deg,#201722 0 9px,#382536 9px 16px);height:68px;top:8px}
+.pixel-person .ear{position:absolute;top:85px;width:17px;height:25px;background:#d99676;z-index:1}.pixel-person .ear.left{left:28px}.pixel-person .ear.right{right:28px}
+.glasses{position:absolute;z-index:5;top:82px;left:43px;display:flex;gap:7px}.glasses i{width:35px;height:25px;border:4px solid #171522;border-radius:5px;background:#a9c5c6aa}.glasses:after{content:"";position:absolute;left:34px;top:9px;width:10px;height:4px;background:#171522}
+.stubble{position:absolute;z-index:4;top:123px;left:57px;width:58px;height:18px;border-bottom:5px dotted #55383a;border-radius:0 0 20px 20px}
+.neck{position:absolute;top:132px;left:68px;width:35px;height:25px;background:#d99676;z-index:1}
+.shirt{position:absolute;top:150px;left:20px;width:130px;height:94px;background:repeating-linear-gradient(90deg,#7c1f37 0 18px,#161a2c 18px 34px),repeating-linear-gradient(0deg,transparent 0 16px,#d45c64 16px 21px);border:6px solid #211927;z-index:2;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.shirt-detail{position:absolute;z-index:4;top:153px;left:83px;height:88px;width:5px;background:#d9a1a0;box-shadow:-20px 22px #d9a1a0,20px 48px #d9a1a0}
+.pixel-person.nikta .hair{height:140px;top:15px;left:13px;width:144px;border-radius:48% 48% 35% 35%;box-shadow:0 30px 0 -2px #241b28,12px 58px #241b28,-13px 52px #241b28}
+.pixel-person.nikta .face{top:54px;left:43px;width:84px;height:90px}
+.pixel-person.nikta .glasses{top:90px;left:45px}
+.pixel-person.nikta .shirt{background:repeating-linear-gradient(0deg,#9b2f48 0 12px,#b94a5a 12px 15px);top:153px}
+.pixel-person.nikta .shirt-detail{display:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.chat-window{width:min(100%,600px);min-height:580px;display:flex;flex-direction:column}
+.chat-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #49405f;padding:5px 4px 14px;color:#d7c6ec}.chat-header div{text-align:center;display:grid}.chat-header small{font-size:17px;color:#aaa1c2}
+.chat-messages{flex:1;display:flex;flex-direction:column;gap:15px;padding:22px 4px;min-height:420px}
+.chat-placeholder{margin:auto;text-align:center;color:#aaa5c4}.tiny-heart{color:var(--pink);font-size:42px}.chat-placeholder p{font-size:24px}
+.message-row{display:flex;flex-direction:column;max-width:85%;animation:messageIn .4s ease both}.message-row.nikta{align-self:flex-end;align-items:flex-end}.message-row.matin{align-self:flex-start;align-items:flex-start}
+.message-name{font-family:'Press Start 2P';font-size:8px;letter-spacing:.5px;color:#c9a9e5;margin:0 8px 6px}.bubble{padding:12px 15px;border-radius:16px;background:#34334f;color:#f5efff;line-height:1.15;font-size:25px;box-shadow:0 3px 0 #111326}.nikta .bubble{background:#7951a0}.message-row .bubble{white-space:pre-line}
+@keyframes messageIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.chat-footer{border-top:1px solid #49405f;padding:12px 3px 2px;display:flex;justify-content:space-between;color:#9189ad;font-size:18px}
+.primary-btn{border:2px solid #d5a5ef;background:linear-gradient(180deg,#9a65bd,#70458f);color:white;padding:12px 22px;border-radius:12px;box-shadow:0 5px 0 #3c2855;font-family:'Press Start 2P';font-size:10px;line-height:1.7;transition:transform .15s,filter .15s}
+.primary-btn:hover{transform:translateY(-3px);filter:brightness(1.12)}.primary-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #3c2855}
+.hidden{display:none!important}
+.date-stamp{font-family:'Press Start 2P';font-size:clamp(8px,1.5vw,12px);color:#e8c7f5;letter-spacing:1px;text-align:center}
+.cafe-window{width:min(100%,900px);height:500px;max-height:60vh;min-height:390px;position:relative;overflow:hidden;border:4px solid #815b9d;border-radius:18px;background:linear-gradient(#28203f 0 45%,#6a3d4c 45% 100%);box-shadow:0 0 0 5px #302343,0 20px 60px #070914}
+.cafe-back{position:absolute;inset:0;background:linear-gradient(90deg,#281c36 0 8%,transparent 8% 92%,#281c36 92%),linear-gradient(180deg,#302442 0 65%,#543445 65%);overflow:hidden}
+.cafe-back:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 105px,#17182c 105px 114px),repeating-linear-gradient(0deg,transparent 0 95px,#17182c 95px 104px);opacity:.75}
+.cafe-sign{position:absolute;z-index:2;top:19%;left:50%;transform:translateX(-50%);font-family:'Press Start 2P';font-size:clamp(24px,5vw,48px);color:#ffb5a2;text-shadow:0 0 8px #ff8e9e,0 0 22px #ff6d9d;text-align:center}.cafe-sign small{display:block;font-family:'VT323';font-size:24px;letter-spacing:7px}
+.lamp{position:absolute;top:0;width:5px;height:75px;background:#181526}.lamp:after{content:"";position:absolute;top:70px;left:-18px;width:42px;height:25px;background:#ffc77a;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);filter:drop-shadow(0 0 14px #ffbb70)}.lamp-one{left:20%}.lamp-two{right:18%;height:100px}
+.shelf{position:absolute;left:4%;top:38%;width:22%;height:9px;background:#855c52;box-shadow:0 42px #855c52}.shelf i{display:inline-block;width:15px;height:28px;margin:0 8px;background:#c47d67;transform:translateY(-25px)}
+.window-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#ffb97720,transparent 55%)}
+.cafe-caption{position:absolute;top:10px;left:14px;font-family:'Press Start 2P';font-size:9px;color:#d4badc;z-index:5}
+.table-scene{position:absolute;bottom:0;left:0;right:0;height:65%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,8vw,95px);padding-bottom:20px}
+.cafe-character{position:relative;width:180px;height:230px;display:flex;justify-content:center;align-items:flex-end;z-index:3;animation:float 3s ease-in-out infinite}
+.nikta-cafe{animation-delay:-1.3s}.cafe-character .pixel-person{transform:scale(.88);transform-origin:bottom center}
+.character-name{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-family:'Press Start 2P';font-size:8px;color:#e9c5ef;text-shadow:2px 2px #29182f}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.tabletop{position:absolute;z-index:4;bottom:0;left:12%;right:12%;height:55px;background:linear-gradient(#9b624c,#57394a);border:5px solid #2a1c30;border-radius:50% 50% 12px 12px;box-shadow:0 12px #20182a}
+.coffee{position:absolute;top:-34px;width:48px;height:32px;background:#f0d7b4;border:5px solid #4b3040;border-radius:5px 5px 12px 12px;text-align:center;color:#a34867;font-size:16px}.cup-left{left:15%}.cup-right{right:15%}
+.blue-rose{position:absolute;left:50%;top:-60px;transform:translateX(-50%);font-size:43px;color:#478be9;text-shadow:0 0 12px #579bff}.blue-rose i{position:absolute;top:40px;left:19px;width:4px;height:35px;background:#5b9b67}
+.cafe-dialogue{width:min(100%,700px);text-align:center;color:#e9d8f4}.cafe-dialogue p{font-size:25px;margin:0 0 12px}
+.letter-stars{color:#d8a4ed;letter-spacing:10px}
+.letter{position:relative;width:min(100%,690px);padding:36px clamp(22px,6vw,65px);background:linear-gradient(135deg,#f9e9c9,#edcf9f);color:#33283b;border:8px ridge #b98d6a;box-shadow:0 15px 50px #050611;border-radius:5px;transform:rotate(-.4deg)}
+.blue-rose-letter{position:absolute;right:28px;top:12px;color:#357bd4;font-size:48px;text-shadow:2px 2px #1c467b}
+.letter-kicker{font-family:'Press Start 2P';font-size:8px;letter-spacing:1px;color:#8e5a65}
+.letter h2{font-family:'VT323';font-size:37px;margin:10px 0 18px;color:#493047}.letter h2 span{color:#d34f78}
+.letter-copy{font-size:22px;line-height:1.12}.letter-copy p{margin:0 0 11px}.signature{text-align:right;margin-top:18px!important}
+.final-line{font-family:'Press Start 2P';font-size:clamp(10px,2vw,16px);color:#f3c9f4;text-align:center;margin:10px 0 0;opacity:0;animation:fadeUp 1.4s 1s forwards}
+@keyframes fadeUp{to{opacity:1;transform:translateY(-4px)}}
+.restart-btn{margin-top:5px}
+@media(max-width:600px){
+ .app-shell{padding:12px 12px 28px}.topbar{margin:12px 0 18px}.phone-frame{padding:12px;border-radius:20px}.profile-card{height:440px;min-height:390px;max-height:56vh}.profile-art{transform:scale(.86);transform-origin:center 45%}
+ .chat-window{min-height:65vh;padding:12px}.chat-messages{min-height:48vh}.cafe-window{height:430px;min-height:370px;max-height:58vh}.table-scene{gap:0;padding-bottom:24px}.cafe-character{width:44%;transform:scale(.82);transform-origin:bottom center}.cafe-character .pixel-person{transform:scale(.76)}.tabletop{left:4%;right:4%;height:45px}.letter{padding:30px 22px}.letter h2{font-size:32px}.letter-copy{font-size:20px}.blue-rose-letter{font-size:35px;right:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Custom pixel-art pass */
+.character-sprite{display:block;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 10px 10px #08081799)}
+.profile-sprite{height:100%;max-height:360px;max-width:90%;animation:spriteFloat 2.8s ease-in-out infinite;}
+@keyframes spriteFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.nope{transition:opacity .16s ease,transform .16s ease,visibility .16s ease;position:relative}
+.nope:hover,.nope:focus-visible{opacity:0;visibility:hidden;transform:scale(.3) rotate(-35deg);pointer-events:none}
+.nope{font-size:48px;font-weight:400;line-height:1}
+.cafe-image-window{background:#21162e;overflow:hidden}
+.cafe-scene-image{width:100%;height:100%;display:block;object-fit:cover;image-rendering:pixelated;animation:cafeBreath 18s ease-in-out infinite alternate}
+@keyframes cafeBreath{from{transform:scale(1)}to{transform:scale(1.045)}}
+.cafe-image-hearts{position:absolute;inset:0;pointer-events:none;color:#ff7da9;text-shadow:0 0 12px #ff5e9b;font-size:30px}
+.cafe-image-hearts span{position:absolute;animation:heartFloat 3s ease-in-out infinite}
+.cafe-image-hearts span:nth-child(1){left:42%;top:30%}.cafe-image-hearts span:nth-child(2){left:57%;top:23%;animation-delay:-1.2s}.cafe-image-hearts span:nth-child(3){right:17%;top:17%;animation-delay:-.5s}
+@keyframes heartFloat{0%,100%{transform:translateY(5px);opacity:.65}50%{transform:translateY(-12px);opacity:1}}
+.rooftop-ending{width:min(100%,900px);border:4px solid #8e63aa;border-radius:16px;overflow:hidden;box-shadow:0 0 0 5px #302343,0 18px 55px #080914}
+.rooftop-ending img{display:block;width:100%;height:auto;image-rendering:pixelated}
+#letter-scene{gap:16px}
+#letter-scene .letter{max-height:62vh;overflow:auto}
+@media(max-width:600px){.profile-sprite{max-height:300px}.cafe-image-window{height:52vh;max-height:480px}.rooftop-ending{width:100%}#letter-scene .letter{max-height:60vh}}
+
+.message-row{flex-direction:row;align-items:flex-end;gap:8px;max-width:92%}
+.message-row.nikta{flex-direction:row-reverse}
+.message-content{display:flex;flex-direction:column;max-width:calc(100% - 58px)}
+.chat-avatar{width:48px;height:58px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(2px 3px 0 #090a17);animation:spriteFloat 2.2s ease-in-out infinite}
